@@ -104,10 +104,18 @@
   let revealedPoster = false;
   const TOTAL_PLAY_MS = 11800; // 성장과 화면 전환이 여유롭게 진행되도록 11.8초
 
+  function getViewportSize() {
+    return {
+      w: document.documentElement.clientWidth || window.innerWidth,
+      h: document.documentElement.clientHeight || window.innerHeight
+    };
+  }
+
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    introCanvas.width = Math.floor(window.innerWidth * dpr);
-    introCanvas.height = Math.floor(window.innerHeight * dpr);
+    const { w, h } = getViewportSize();
+    introCanvas.width = Math.max(1, Math.floor(w * dpr));
+    introCanvas.height = Math.max(1, Math.floor(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -382,8 +390,7 @@
   }
 
   function renderFrame(now) {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const { w, h } = getViewportSize();
     const timeSec = now * 0.001;
 
     ctx.clearRect(0, 0, w, h);
@@ -529,11 +536,6 @@
     if (animState !== 'done') resizeCanvas();
   });
 
-  /* 초기화 */
-  ensurePosterLoopPlaying();
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finishIntro();
-  } else {
-    startSeedWaiting();
-  }
+  /* 초기화: 모바일 절전/동작 줄이기 설정과 무관하게 항상 인트로 씨앗 화면부터 시작 */
+  startSeedWaiting();
 })();

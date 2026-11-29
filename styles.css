@@ -42,6 +42,7 @@ body {
 
 body.intro-active {
   overflow: hidden;
+  height: 100vh;
   height: 100dvh;
 }
 
@@ -120,6 +121,7 @@ body.intro-active {
   cursor: pointer;
   display: grid;
   place-items: center;
+  touch-action: manipulation;
   animation: seedFloat 2.8s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
