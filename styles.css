@@ -1,0 +1,342 @@
+:root {
+  color-scheme: dark;
+  /* 3번 이미지 & 영상 색감 기반: 깊은 숲 초록 · 산맥 블루 · 따뜻한 햇살 골드 */
+  --bg-deep: #08130d;
+  --bg-forest: #10261b;
+  --bg-card-panel: rgba(13, 30, 21, 0.88);
+  --sun-gold-1: #faf0ca;
+  --sun-gold-2: #ebd07c;
+  --sun-gold-3: #d9a74a;
+  --sun-border: rgba(235, 208, 124, 0.36);
+  --mountain-blue: #205894;
+  --text-main: #f6f1e4;
+  --text-sub: #d7d2c2;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(32, 88, 148, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 50% 34%, #1a3b27 0%, #0e2217 55%, #07110b 100%);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.intro-active {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* =========================================================
+   1. 인트로 오버레이 (1번 이미지 톤 → 잎사귀 커튼 → 2번 영상)
+   ========================================================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: #dcd6ca;
+  opacity: 1;
+  visibility: visible;
+  transition: background-color 0.25s ease, opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.intro-overlay.reveal-stage {
+  background-color: transparent;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 씨앗 클릭 스테이지 */
+.seed-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.seed-stage.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.seed-hint-banner {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(34, 28, 22, 0.72);
+  border: 1px solid rgba(244, 238, 225, 0.35);
+  color: #f6f1e4;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  animation: hintFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.seed-btn {
+  position: relative;
+  width: 120px;
+  height: 140px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  animation: seedFloat 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seed-btn:hover .seed-svg,
+.seed-btn:focus-visible .seed-svg {
+  transform: scale(1.08);
+}
+
+.seed-svg {
+  width: 104px;
+  height: 122px;
+  filter: drop-shadow(0 14px 22px rgba(28, 22, 16, 0.38));
+  transition: transform 0.25s ease;
+}
+
+.seed-pulse-ring {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid rgba(78, 66, 52, 0.45);
+  animation: seedPulse 2.1s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes seedFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes seedPulse {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.skip-intro-btn {
+  position: absolute;
+  top: max(18px, var(--safe-top));
+  right: max(18px, var(--safe-right));
+  z-index: 10;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(38, 32, 24, 0.24);
+  background: rgba(248, 244, 236, 0.8);
+  backdrop-filter: blur(8px);
+  color: #252018;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.skip-intro-btn:hover {
+  background: rgba(248, 244, 236, 0.96);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   2. 메인 포스터 (무한 루프 영상) & 오시는 길
+   ========================================================= */
+.main-page {
+  width: 100%;
+  padding: max(14px, var(--safe-top)) max(14px, var(--safe-right)) max(48px, var(--safe-bottom)) max(14px, var(--safe-left));
+}
+
+.poster-frame-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.poster-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #16301f;
+  border: 1px solid var(--sun-border);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.52),
+    0 0 36px rgba(217, 167, 74, 0.14);
+}
+
+.poster-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #16301f;
+}
+
+/* 포스터 하단 컨트롤 & 오시는 길 (레퍼런스 구조) */
+.below-poster {
+  width: 100%;
+  max-width: 520px;
+  margin: 18px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.below-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.poster-caption-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sun-gold-2);
+}
+
+.replay-intro-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--sun-border);
+  background: var(--bg-card-panel);
+  color: var(--sun-gold-1);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.replay-intro-btn:hover {
+  background: rgba(24, 52, 36, 0.95);
+  border-color: var(--sun-gold-2);
+  transform: translateY(-1px);
+}
+
+/* 오시는 길 카드 (레퍼런스 동일 구성, 3번 이미지 색감 적용) */
+.directions-card {
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: var(--bg-card-panel);
+  border: 1px solid var(--sun-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.directions-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.directions-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sun-gold-1);
+}
+
+.directions-place {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.kakao-map-link {
+  position: relative;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--sun-border);
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.kakao-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kakao-map-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(16, 38, 27, 0.9);
+  border: 1px solid var(--sun-border);
+  color: var(--sun-gold-1);
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+
+.kakao-map-link:hover .kakao-map-badge {
+  background: var(--mountain-blue);
+}
+
+.directions-info {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seed-btn,
+  .seed-hint-banner,
+  .seed-pulse-ring {
+    animation: none;
+  }
+}

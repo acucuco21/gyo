@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10261b" />
+  <meta name="color-scheme" content="dark" />
+  <title>샬롬자유학교 제9회 교육공유회 초대장</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-active">
+  <!-- =========================================================
+       1. 시네마틱 씨앗 → 거목 → 잎사귀 전환 인트로 오버레이
+       ========================================================= -->
+  <div id="introOverlay" class="intro-overlay" role="region" aria-label="교육공유회 인트로 애니메이션">
+    <canvas id="introCanvas" class="intro-canvas" aria-hidden="true"></canvas>
+
+    <!-- 1-A. 씨앗 클릭 스테이지 -->
+    <div id="seedStage" class="seed-stage" aria-label="씨앗 심기 시작">
+      <div id="seedHintBanner" class="seed-hint-banner" aria-live="polite">씨앗을 눌러주세요!</div>
+
+      <button id="seedBtn" class="seed-btn" type="button" aria-label="도토리 씨앗을 눌러 교육공유회 초대장 열기">
+        <span class="seed-pulse-ring" aria-hidden="true"></span>
+        <!-- 1번 이미지 그림체(모래·목탄 수묵화 느낌)와 어우러지는 도토리 씨앗 SVG -->
+        <svg class="seed-svg" viewBox="0 0 120 140" aria-hidden="true">
+          <defs>
+            <radialGradient id="seedBodyGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#8c7a62" />
+              <stop offset="55%" stop-color="#4e4234" />
+              <stop offset="100%" stop-color="#272018" />
+            </radialGradient>
+            <linearGradient id="seedCapGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5c4f3e" />
+              <stop offset="100%" stop-color="#221c15" />
+            </linearGradient>
+          </defs>
+          <!-- 꼭지 -->
+          <path d="M60,12 C62,22 60,28 59,34" stroke="#3b3126" stroke-width="5" stroke-linecap="round" fill="none" />
+          <!-- 도토리 몸통 -->
+          <path d="M29,56 C27,89 41,116 60,125 C79,116 93,89 91,56 Z" fill="url(#seedBodyGrad)" />
+          <!-- 은은한 하이라이트 -->
+          <path d="M40,66 C39,85 45,101 52,110" stroke="rgba(244,238,225,0.28)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <!-- 도토리 갓 -->
+          <path d="M22,56 C22,36 39,28 60,28 C81,28 98,36 98,56 C84,62 36,62 22,56 Z" fill="url(#seedCapGrad)" />
+          <!-- 갓 결 디테일 -->
+          <path d="M31,46 Q60,52 89,46 M36,38 Q60,44 84,38" stroke="rgba(235,226,210,0.18)" stroke-width="1.6" fill="none" />
+        </svg>
+      </button>
+    </div>
+
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button" aria-label="인트로 건너뛰기">
+      건너뛰기 →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       2. 메인 초대장 본문 (레퍼런스 구조: 메인 포스터 + 오시는 길)
+       ========================================================= -->
+  <main id="mainPage" class="main-page">
+    <div class="poster-frame-wrap">
+      <section id="posterStage" class="poster-stage" aria-label="샬롬자유학교 제9회 교육공유회 포스터">
+        <video
+          id="posterVideo"
+          class="poster-video"
+          src="assets/shalom-poster-loop.mp4"
+          poster="assets/poster-fallback.jpg"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          aria-label="샬롬자유학교 제9회 교육공유회 — 일시: 12월 19일(토) 오후 1시, 장소: 가평 북면 석장모루길 11"
+        ></video>
+      </section>
+    </div>
+
+    <div class="below-poster">
+      <div class="below-top-row">
+        <p class="poster-caption-hint">✦ 샬롬자유학교 제9회 교육공유회에 초대합니다</p>
+        <button id="replayIntroBtn" class="replay-intro-btn" type="button">↻ 인트로 다시 보기</button>
+      </div>
+
+      <!-- 오시는 길 -->
+      <section class="directions-card" aria-label="오시는 길">
+        <div class="directions-header">
+          <h2 class="directions-title">오시는 길</h2>
+          <p class="directions-place">샬롬자유학교 (경기 가평군 북면 석장모루길 11)</p>
+        </div>
+        <a
+          class="kakao-map-link"
+          href="https://kko.to/5wMSnFB_mS"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="카카오맵에서 샬롬자유학교 위치 보기 (새 창)"
+        >
+          <img
+            id="locationMapImg"
+            class="kakao-map-img"
+            src="assets/location-map.png"
+            alt="샬롬자유학교 카카오맵 위치 (경기 가평군 북면 석장모루길 11)"
+          />
+          <span class="kakao-map-badge">카카오맵으로 보기 ↗</span>
+        </a>
+        <ul class="directions-info">
+          <li>가평역(경춘선)에서 15, 15-1, 15-2, 15-3, 15-4, 15-5번 버스 탑승 → '목동초등학교' 정류장에서 하차 → 목동초등학교 앞 도보 1분</li>
+          <li>주차는 목동초등학교를 이용해주세요.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
