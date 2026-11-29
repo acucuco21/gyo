@@ -428,3 +428,22 @@ body {
   line-height: 1.6;
   color: var(--text-sub);
 }
+
+.directions-contact {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(235, 208, 124, 0.2);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sun-gold-1);
+}
+
+.contact-tel-link {
+  color: var(--sun-gold-2);
+  text-decoration: none;
+}
+
+.contact-tel-link:hover,
+.contact-tel-link:focus-visible {
+  text-decoration: underline;
+}
