@@ -8,63 +8,14 @@
   <title>샬롬자유학교 제9회 교육공유회 초대장</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="intro-active">
+<body>
   <!-- =========================================================
-       1. 인트로 오버레이 (2번 배경 → 1번 씨앗 상승 → 3번 영상)
-       ========================================================= -->
-  <div id="introOverlay" class="intro-overlay" role="region" aria-label="교육공유회 인트로">
-    <!-- 2번 이미지: 황량한 언덕 배경 -->
-    <img class="intro-bg-img" src="assets/intro-bg.jpg" alt="" aria-hidden="true" />
-
-    <!-- 3번 파일: 씨앗 클릭 후 천천히 재생되는 전환 영상 -->
-    <video
-      id="introVideo"
-      class="intro-video"
-      src="assets/intro-transition.mp4"
-      muted
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      aria-hidden="true"
-    ></video>
-
-    <!-- 1번 이미지: 잠시 후 아래에서 올라와 둥실둥실 떠있는 도토리 씨앗 -->
-    <div id="seedStage" class="seed-stage" aria-label="씨앗 눌러 시작하기">
-      <div id="seedHintBanner" class="seed-hint-banner" aria-live="polite">씨앗을 눌러주세요!</div>
-
-      <button id="seedBtn" class="seed-btn" type="button" aria-label="도토리 씨앗을 눌러 교육공유회 초대장 열기">
-        <span class="seed-pulse-ring" aria-hidden="true"></span>
-        <img class="seed-img" src="assets/acorn-seed.png" alt="도토리 씨앗" />
-      </button>
-    </div>
-
-    <button id="skipIntroBtn" class="skip-intro-btn" type="button" aria-label="인트로 건너뛰기">
-      건너뛰기 →
-    </button>
-  </div>
-
-  <!-- 흰 빛 전환 오버레이 (화면을 덮었다가 옅어지며 4번 영상 노출) -->
-  <div id="whiteFlashOverlay" class="white-flash-overlay" aria-hidden="true"></div>
-
-  <!-- =========================================================
-       2. 메인 초대장 본문 (4번 영상 무한 루프 + 오시는 길)
+       메인 초대장 본문 (포스터 자리 안에서 인트로 → 영상 루프 전환 + 오시는 길)
        ========================================================= -->
   <main id="mainPage" class="main-page">
     <div class="poster-frame-wrap">
       <section id="posterStage" class="poster-stage" aria-label="샬롬자유학교 제9회 교육공유회 포스터">
-        <!-- 인트로 직후 1회 재생되는 write-on 영상 -->
-        <video
-          id="posterVideoIntro"
-          class="poster-video poster-video-intro"
-          src="assets/shalom-poster-write-on-matched.mp4"
-          poster="assets/poster-fallback.jpg"
-          muted
-          playsinline
-          webkit-playsinline
-          preload="auto"
-          aria-label="샬롬자유학교 제9회 교육공유회 포스터 등장 영상"
-        ></video>
-        <!-- 이후 끊김 없이 무한 반복 재생되는 포스터 루프 영상 -->
+        <!-- 5번 루프 영상: 4번 영상 종료 후 끊김 없이 무한 반복 재생 -->
         <video
           id="posterVideoLoop"
           class="poster-video poster-video-loop"
@@ -77,6 +28,54 @@
           preload="auto"
           aria-label="샬롬자유학교 제9회 교육공유회 — 일시: 12월 19일(토) 오후 1시, 장소: 가평 북면 석장모루길 11"
         ></video>
+
+        <!-- 4번 영상: 흰 빛이 옅어지며 1회 재생되는 write-on 포스터 영상 -->
+        <video
+          id="posterVideoIntro"
+          class="poster-video poster-video-intro"
+          src="assets/shalom-poster-write-on-matched.mp4"
+          poster="assets/poster-fallback.jpg"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          aria-label="샬롬자유학교 제9회 교육공유회 포스터 등장 영상"
+        ></video>
+
+        <!-- 포스터 자리 인트로 레이어 (2번 배경 → 1번 씨앗 상승 → 3번 영상) -->
+        <div id="introOverlay" class="intro-overlay" role="region" aria-label="교육공유회 인트로">
+          <!-- 2번 이미지: 포스터 자리에 배치되는 배경 -->
+          <img class="intro-bg-img" src="assets/intro-bg.jpg" alt="황량한 언덕 배경" />
+
+          <!-- 3번 파일: 씨앗 클릭 후 천천히 재생되는 전환 영상 -->
+          <video
+            id="introVideo"
+            class="intro-video"
+            src="assets/intro-transition.mp4"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+
+          <!-- 1번 이미지: 잠시 후 아래에서 올라와 둥실둥실 떠있는 도토리 씨앗 -->
+          <div id="seedStage" class="seed-stage" aria-label="씨앗 눌러 시작하기">
+            <div id="seedHintBanner" class="seed-hint-banner" aria-live="polite">씨앗을 눌러주세요!</div>
+
+            <button id="seedBtn" class="seed-btn" type="button" aria-label="도토리 씨앗을 눌러 교육공유회 초대장 열기">
+              <span class="seed-pulse-ring" aria-hidden="true"></span>
+              <img class="seed-img" src="assets/acorn-seed.png" alt="도토리 씨앗" />
+            </button>
+          </div>
+
+          <button id="skipIntroBtn" class="skip-intro-btn" type="button" aria-label="인트로 건너뛰기">
+            건너뛰기 →
+          </button>
+        </div>
+
+        <!-- 흰 빛 전환 오버레이 (포스터를 덮었다가 옅어지며 4번 영상 노출) -->
+        <div id="whiteFlashOverlay" class="white-flash-overlay" aria-hidden="true"></div>
       </section>
     </div>
 

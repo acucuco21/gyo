@@ -60,13 +60,12 @@
     playMutedVideo(posterVideoLoop);
   });
 
-  /* 1. 초기 진입: 2번 배경만 보이다가 잠시 후 아래에서 1번 도토리 씨앗이 올라옴 */
+  /* 1. 초기 진입: 포스터 자리에 2번 배경만 보이다가 잠시 후 아래에서 1번 도토리 씨앗이 올라옴 */
   function startSeedWaiting() {
     clearAllTimers();
     state = 'waiting';
 
     introOverlay.classList.remove('is-hidden');
-    document.body.classList.add('intro-active');
 
     seedStage.classList.remove('is-hidden', 'is-risen');
     introVideo.classList.remove('is-playing');
@@ -138,11 +137,10 @@
     whiteFlashOverlay.classList.remove('is-fading');
     whiteFlashOverlay.classList.add('is-bright');
 
-    // 흰 빛이 화면을 완전히 덮은 순간(880ms 후) 뒤편을 4번 영상으로 전환하고 빛을 서서히 거둠
+    // 흰 빛이 포스터를 완전히 덮은 순간(880ms 후) 뒤편을 4번 영상으로 전환하고 빛을 서서히 거둠
     flashTimer = setTimeout(() => {
       introVideo.pause();
       introOverlay.classList.add('is-hidden');
-      document.body.classList.remove('intro-active');
 
       startPosterSequence();
 
@@ -163,7 +161,6 @@
     introVideo.pause();
     introOverlay.classList.add('is-hidden');
     whiteFlashOverlay.classList.remove('is-bright', 'is-fading');
-    document.body.classList.remove('intro-active');
     switchToLoopPoster();
   }
 
