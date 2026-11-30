@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  /* 3번 이미지 & 영상 색감 기반: 깊은 숲 초록 · 산맥 블루 · 따뜻한 햇살 골드 */
+  /* 깊은 숲 초록 · 산맥 블루 · 따뜻한 햇살 골드 */
   --bg-deep: #08130d;
   --bg-forest: #10261b;
   --bg-card-panel: rgba(13, 30, 21, 0.88);
@@ -47,20 +47,17 @@ body.intro-active {
 }
 
 /* =========================================================
-   1. 인트로 오버레이 (1번 이미지 톤 → 잎사귀 커튼 → 2번 영상)
+   1. 인트로 오버레이 (2번 이미지 → 1번 씨앗 상승 → 3번 영상)
    ========================================================= */
 .intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background-color: #dcd6ca;
+  background-color: #d8d0c2;
+  overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition: background-color 0.25s ease, opacity 0.45s ease, visibility 0.45s ease;
-}
-
-.intro-overlay.reveal-stage {
-  background-color: transparent;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .intro-overlay.is-hidden {
@@ -69,28 +66,64 @@ body.intro-active {
   pointer-events: none;
 }
 
-.intro-canvas {
-  display: block;
+.intro-bg-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
 }
 
-/* 씨앗 클릭 스테이지 */
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.intro-video.is-playing {
+  opacity: 1;
+}
+
+/* 씨앗 스테이지: 처음엔 아래쪽에 숨어있다가 잠시 후 부드럽게 올라옴 */
 .seed-stage {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(110px);
+  pointer-events: none;
+  transition:
+    opacity 1.1s ease,
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.4s ease;
+}
+
+.seed-stage.is-risen {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .seed-stage.is-hidden {
   opacity: 0;
+  transform: translateY(-16px) scale(0.95);
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
 }
 
 .seed-hint-banner {
@@ -103,7 +136,7 @@ body.intro-active {
   font-weight: 600;
   letter-spacing: 0.02em;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  animation: hintFloat 2.2s ease-in-out infinite;
+  animation: hintFloat 2.4s ease-in-out infinite;
 }
 
 @keyframes hintFloat {
@@ -113,8 +146,8 @@ body.intro-active {
 
 .seed-btn {
   position: relative;
-  width: 120px;
-  height: 140px;
+  width: 138px;
+  height: 152px;
   padding: 0;
   border: none;
   background: transparent;
@@ -122,40 +155,44 @@ body.intro-active {
   display: grid;
   place-items: center;
   touch-action: manipulation;
-  animation: seedFloat 2.8s ease-in-out infinite;
+  animation: seedFloat 3s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
 }
 
-.seed-btn:hover .seed-svg,
-.seed-btn:focus-visible .seed-svg {
-  transform: scale(1.08);
+.seed-btn:hover .seed-img,
+.seed-btn:focus-visible .seed-img {
+  transform: scale(1.07);
 }
 
-.seed-svg {
-  width: 104px;
-  height: 122px;
-  filter: drop-shadow(0 14px 22px rgba(28, 22, 16, 0.38));
+.seed-img {
+  width: 124px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 24px rgba(32, 24, 16, 0.4));
   transition: transform 0.25s ease;
+  user-select: none;
+  pointer-events: none;
 }
 
 .seed-pulse-ring {
   position: absolute;
-  width: 112px;
-  height: 112px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
-  border: 2px solid rgba(78, 66, 52, 0.45);
-  animation: seedPulse 2.1s ease-out infinite;
+  border: 2px solid rgba(255, 244, 214, 0.6);
+  animation: seedPulse 2.2s ease-out infinite;
   pointer-events: none;
 }
 
+/* 둥실둥실 떠있는 효과 */
 @keyframes seedFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-11px) rotate(1.5deg); }
 }
 
 @keyframes seedPulse {
-  0% { transform: scale(0.85); opacity: 0.75; }
-  100% { transform: scale(1.55); opacity: 0; }
+  0% { transform: scale(0.82); opacity: 0.78; }
+  100% { transform: scale(1.58); opacity: 0; }
 }
 
 .skip-intro-btn {
@@ -166,13 +203,14 @@ body.intro-active {
   padding: 8px 15px;
   border-radius: 999px;
   border: 1px solid rgba(38, 32, 24, 0.24);
-  background: rgba(248, 244, 236, 0.8);
+  background: rgba(248, 244, 236, 0.82);
   backdrop-filter: blur(8px);
   color: #252018;
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
@@ -181,8 +219,28 @@ body.intro-active {
   transform: translateY(-1px);
 }
 
+/* 흰 빛 전환 오버레이 */
+.white-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: radial-gradient(circle at center, #ffffff 0%, #fffef9 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.white-flash-overlay.is-bright {
+  opacity: 1;
+  transition: opacity 0.85s ease-in;
+}
+
+.white-flash-overlay.is-fading {
+  opacity: 0;
+  transition: opacity 1.5s ease-out;
+}
+
 /* =========================================================
-   2. 메인 포스터 (무한 루프 영상) & 오시는 길
+   2. 메인 포스터 (4번 영상 무한 루프) & 오시는 길
    ========================================================= */
 .main-page {
   width: 100%;
@@ -209,6 +267,8 @@ body.intro-active {
 }
 
 .poster-video {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -216,7 +276,21 @@ body.intro-active {
   background-color: #16301f;
 }
 
-/* 포스터 하단 컨트롤 & 오시는 길 (레퍼런스 구조) */
+.poster-video-loop {
+  z-index: 1;
+}
+
+.poster-video-intro {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.poster-video-intro.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .below-poster {
   width: 100%;
   max-width: 520px;
@@ -260,7 +334,6 @@ body.intro-active {
   transform: translateY(-1px);
 }
 
-/* 오시는 길 카드 (레퍼런스 동일 구성, 3번 이미지 색감 적용) */
 .directions-card {
   padding: 22px 20px;
   border-radius: 18px;
@@ -333,12 +406,4 @@ body.intro-active {
   font-size: 0.88rem;
   line-height: 1.6;
   color: var(--text-sub);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .seed-btn,
-  .seed-hint-banner,
-  .seed-pulse-ring {
-    animation: none;
-  }
 }

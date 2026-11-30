@@ -10,41 +10,31 @@
 </head>
 <body class="intro-active">
   <!-- =========================================================
-       1. 시네마틱 씨앗 → 거목 → 잎사귀 전환 인트로 오버레이
+       1. 인트로 오버레이 (2번 배경 → 1번 씨앗 상승 → 3번 영상)
        ========================================================= -->
-  <div id="introOverlay" class="intro-overlay" role="region" aria-label="교육공유회 인트로 애니메이션">
-    <canvas id="introCanvas" class="intro-canvas" aria-hidden="true"></canvas>
+  <div id="introOverlay" class="intro-overlay" role="region" aria-label="교육공유회 인트로">
+    <!-- 2번 이미지: 황량한 언덕 배경 -->
+    <img class="intro-bg-img" src="assets/intro-bg.jpg" alt="" aria-hidden="true" />
 
-    <!-- 1-A. 씨앗 클릭 스테이지 -->
-    <div id="seedStage" class="seed-stage" aria-label="씨앗 심기 시작">
+    <!-- 3번 파일: 씨앗 클릭 후 천천히 재생되는 전환 영상 -->
+    <video
+      id="introVideo"
+      class="intro-video"
+      src="assets/intro-transition.mp4"
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <!-- 1번 이미지: 잠시 후 아래에서 올라와 둥실둥실 떠있는 도토리 씨앗 -->
+    <div id="seedStage" class="seed-stage" aria-label="씨앗 눌러 시작하기">
       <div id="seedHintBanner" class="seed-hint-banner" aria-live="polite">씨앗을 눌러주세요!</div>
 
       <button id="seedBtn" class="seed-btn" type="button" aria-label="도토리 씨앗을 눌러 교육공유회 초대장 열기">
         <span class="seed-pulse-ring" aria-hidden="true"></span>
-        <!-- 1번 이미지 그림체(모래·목탄 수묵화 느낌)와 어우러지는 도토리 씨앗 SVG -->
-        <svg class="seed-svg" viewBox="0 0 120 140" aria-hidden="true">
-          <defs>
-            <radialGradient id="seedBodyGrad" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#8c7a62" />
-              <stop offset="55%" stop-color="#4e4234" />
-              <stop offset="100%" stop-color="#272018" />
-            </radialGradient>
-            <linearGradient id="seedCapGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#5c4f3e" />
-              <stop offset="100%" stop-color="#221c15" />
-            </linearGradient>
-          </defs>
-          <!-- 꼭지 -->
-          <path d="M60,12 C62,22 60,28 59,34" stroke="#3b3126" stroke-width="5" stroke-linecap="round" fill="none" />
-          <!-- 도토리 몸통 -->
-          <path d="M29,56 C27,89 41,116 60,125 C79,116 93,89 91,56 Z" fill="url(#seedBodyGrad)" />
-          <!-- 은은한 하이라이트 -->
-          <path d="M40,66 C39,85 45,101 52,110" stroke="rgba(244,238,225,0.28)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-          <!-- 도토리 갓 -->
-          <path d="M22,56 C22,36 39,28 60,28 C81,28 98,36 98,56 C84,62 36,62 22,56 Z" fill="url(#seedCapGrad)" />
-          <!-- 갓 결 디테일 -->
-          <path d="M31,46 Q60,52 89,46 M36,38 Q60,44 84,38" stroke="rgba(235,226,210,0.18)" stroke-width="1.6" fill="none" />
-        </svg>
+        <img class="seed-img" src="assets/acorn-seed.png" alt="도토리 씨앗" />
       </button>
     </div>
 
@@ -53,15 +43,31 @@
     </button>
   </div>
 
+  <!-- 흰 빛 전환 오버레이 (화면을 덮었다가 옅어지며 4번 영상 노출) -->
+  <div id="whiteFlashOverlay" class="white-flash-overlay" aria-hidden="true"></div>
+
   <!-- =========================================================
-       2. 메인 초대장 본문 (레퍼런스 구조: 메인 포스터 + 오시는 길)
+       2. 메인 초대장 본문 (4번 영상 무한 루프 + 오시는 길)
        ========================================================= -->
   <main id="mainPage" class="main-page">
     <div class="poster-frame-wrap">
       <section id="posterStage" class="poster-stage" aria-label="샬롬자유학교 제9회 교육공유회 포스터">
+        <!-- 인트로 직후 1회 재생되는 write-on 영상 -->
         <video
-          id="posterVideo"
-          class="poster-video"
+          id="posterVideoIntro"
+          class="poster-video poster-video-intro"
+          src="assets/shalom-poster-write-on-matched.mp4"
+          poster="assets/poster-fallback.jpg"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          aria-label="샬롬자유학교 제9회 교육공유회 포스터 등장 영상"
+        ></video>
+        <!-- 이후 끊김 없이 무한 반복 재생되는 포스터 루프 영상 -->
+        <video
+          id="posterVideoLoop"
+          class="poster-video poster-video-loop"
           src="assets/shalom-poster-loop.mp4"
           poster="assets/poster-fallback.jpg"
           loop
